@@ -37,6 +37,7 @@
     <nav class="tabs" aria-label="Main sections">
       <button class="tab active" data-tab="decode">Decode</button>
       <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="aspects">Aspects</button>
       <button class="tab" data-tab="practice">Practice</button>
       <button class="tab" data-tab="weave">Weave</button>
       <button class="tab" data-tab="journal">Journal</button>
@@ -60,6 +61,16 @@
           </label>
           <label>House
             <select id="houseSelect"></select>
+          </label>
+          <label>Planet Motion
+            <select id="motionSelect">
+              <option value="direct">Direct</option>
+              <option value="rx">Retrograde / RX</option>
+              <option value="stationRx">Stationed RX</option>
+              <option value="stationDirect">Stationed Direct</option>
+              <option value="preShadow">Pre-Shadow</option>
+              <option value="postShadow">Post-Shadow</option>
+            </select>
           </label>
           <label>Tone Lens
             <select id="toneSelect">
@@ -100,6 +111,63 @@
         </div>
       </section>
 
+
+      <section id="aspects" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Aspect Decoder</p>
+          <h2>Read how two planets speak</h2>
+          <p>
+            Aspects show the relationship between two planetary functions: fusion, friction, flow, polarity, opportunity, or adjustment.
+          </p>
+        </div>
+
+        <div class="control-grid">
+          <label>
+            Planet A
+            <select id="aspectPlanetA"></select>
+          </label>
+
+          <label>
+            Planet B
+            <select id="aspectPlanetB"></select>
+          </label>
+
+          <label>
+            Aspect
+            <select id="aspectSelect">
+              <option value="conjunction">Conjunction</option>
+              <option value="opposition">Opposition</option>
+              <option value="square">Square</option>
+              <option value="trine">Trine</option>
+              <option value="sextile">Sextile</option>
+              <option value="quincunx">Quincunx</option>
+            </select>
+          </label>
+
+          <label>
+            Teaching Tone
+            <select id="aspectToneSelect">
+              <option value="clear">Clear Teacher</option>
+              <option value="poetic">Poetic Teacher</option>
+              <option value="psychological">Psychological Teacher</option>
+              <option value="practical">Practical Teacher</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="generateAspectBtn" class="primary-btn" type="button">
+            Generate Aspect Reading
+          </button>
+
+          <button id="randomAspectBtn" class="ghost-btn" type="button">
+            Random Aspect
+          </button>
+        </div>
+
+        <article id="aspectCard" class="reading-card"></article>
+      </section>
+
       <section id="practice" class="panel">
         <div class="section-heading">
           <p class="eyebrow">Practice Chamber</p>
@@ -132,18 +200,42 @@
             <select class="weavePlanet"></select>
             <select class="weaveSign"></select>
             <select class="weaveHouse"></select>
+            <select class="weaveMotion">
+              <option value="direct">Direct</option>
+              <option value="rx">Retrograde / RX</option>
+              <option value="stationRx">Stationed RX</option>
+              <option value="stationDirect">Stationed Direct</option>
+              <option value="preShadow">Pre-Shadow</option>
+              <option value="postShadow">Post-Shadow</option>
+            </select>
           </div>
           <div class="mini-builder">
             <h3>Thread B</h3>
             <select class="weavePlanet"></select>
             <select class="weaveSign"></select>
             <select class="weaveHouse"></select>
+            <select class="weaveMotion">
+              <option value="direct">Direct</option>
+              <option value="rx">Retrograde / RX</option>
+              <option value="stationRx">Stationed RX</option>
+              <option value="stationDirect">Stationed Direct</option>
+              <option value="preShadow">Pre-Shadow</option>
+              <option value="postShadow">Post-Shadow</option>
+            </select>
           </div>
           <div class="mini-builder">
             <h3>Thread C</h3>
             <select class="weavePlanet"></select>
             <select class="weaveSign"></select>
             <select class="weaveHouse"></select>
+            <select class="weaveMotion">
+              <option value="direct">Direct</option>
+              <option value="rx">Retrograde / RX</option>
+              <option value="stationRx">Stationed RX</option>
+              <option value="stationDirect">Stationed Direct</option>
+              <option value="preShadow">Pre-Shadow</option>
+              <option value="postShadow">Post-Shadow</option>
+            </select>
           </div>
         </div>
 

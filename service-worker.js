@@ -1,4 +1,4 @@
-const CACHE_NAME = "collaxis-v1";
+const CACHE_NAME = "collaxis-v3";
 const ASSETS = [
   "./",
   "./index.html",
