@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaxis — Astrology Interpretation Loom</title>
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="A nuanced astrology learning PWA for practicing symbolic interpretation." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="axis"></span>
+          <span class="orbit"></span>
+          <span class="node n1"></span>
+          <span class="node n2"></span>
+          <span class="node n3"></span>
+        </div>
+        <div>
+          <p class="eyebrow">Astrology Interpretation Loom</p>
+          <h1>Collaxis</h1>
+          <p class="subtitle">Learn astrology by connecting symbols, not memorizing flat keywords.</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="themeToggle" class="ghost-btn" type="button">Shift Theme</button>
+        <button id="installBtn" class="primary-btn hidden" type="button">Install</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="decode">Decode</button>
+      <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="practice">Practice</button>
+      <button class="tab" data-tab="weave">Weave</button>
+      <button class="tab" data-tab="journal">Journal</button>
+      <button class="tab" data-tab="oracle">Oracle</button>
+    </nav>
+
+    <main>
+      <section id="decode" class="panel active">
+        <div class="section-heading">
+          <p class="eyebrow">Placement Decoder</p>
+          <h2>Build a meaning thread</h2>
+          <p>Choose a planet, sign, and house. Collaxis turns them into a layered interpretation card.</p>
+        </div>
+
+        <div class="control-grid">
+          <label>Planet
+            <select id="planetSelect"></select>
+          </label>
+          <label>Sign
+            <select id="signSelect"></select>
+          </label>
+          <label>House
+            <select id="houseSelect"></select>
+          </label>
+          <label>Tone Lens
+            <select id="toneSelect">
+              <option value="balanced">Balanced</option>
+              <option value="gentle">Gentle</option>
+              <option value="psychological">Psychological</option>
+              <option value="mythic">Mythic</option>
+              <option value="practical">Practical</option>
+              <option value="shadow">Shadow-focused</option>
+              <option value="romantic">Romantic</option>
+              <option value="beginner">Beginner-friendly</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="generateBtn" class="primary-btn" type="button">Generate Interpretation</button>
+          <button id="surpriseBtn" class="ghost-btn" type="button">Surprise Me</button>
+        </div>
+
+        <article id="interpretationCard" class="reading-card"></article>
+      </section>
+
+      <section id="learn" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Symbol Builder</p>
+          <h2>Learn the pieces separately</h2>
+          <p>Every symbol has a function, a hunger, a shadow, and a question.</p>
+        </div>
+
+        <div class="learning-layout">
+          <aside class="symbol-list">
+            <button class="symbol-pill active" data-kind="planets">Planets</button>
+            <button class="symbol-pill" data-kind="signs">Signs</button>
+            <button class="symbol-pill" data-kind="houses">Houses</button>
+          </aside>
+          <div id="symbolCards" class="card-grid"></div>
+        </div>
+      </section>
+
+      <section id="practice" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Practice Chamber</p>
+          <h2>Train the interpretation muscle</h2>
+          <p>Write your own reading first. Then reveal the scaffold and compare.</p>
+        </div>
+
+        <article class="practice-card">
+          <div id="practicePrompt" class="prompt-orb"></div>
+          <textarea id="practiceText" placeholder="Write your interpretation here..."></textarea>
+          <div class="button-row">
+            <button id="newPracticeBtn" class="primary-btn" type="button">New Practice</button>
+            <button id="revealPracticeBtn" class="ghost-btn" type="button">Reveal Scaffold</button>
+            <button id="savePracticeBtn" class="ghost-btn" type="button">Save Attempt</button>
+          </div>
+          <div id="practiceScaffold" class="scaffold hidden"></div>
+        </article>
+      </section>
+
+      <section id="weave" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Chart Weaving</p>
+          <h2>Combine multiple placements</h2>
+          <p>Add up to three placements and let the app form a symbolic pattern.</p>
+        </div>
+
+        <div class="weave-grid">
+          <div class="mini-builder">
+            <h3>Thread A</h3>
+            <select class="weavePlanet"></select>
+            <select class="weaveSign"></select>
+            <select class="weaveHouse"></select>
+          </div>
+          <div class="mini-builder">
+            <h3>Thread B</h3>
+            <select class="weavePlanet"></select>
+            <select class="weaveSign"></select>
+            <select class="weaveHouse"></select>
+          </div>
+          <div class="mini-builder">
+            <h3>Thread C</h3>
+            <select class="weavePlanet"></select>
+            <select class="weaveSign"></select>
+            <select class="weaveHouse"></select>
+          </div>
+        </div>
+
+        <button id="weaveBtn" class="primary-btn" type="button">Weave Chart Pattern</button>
+        <article id="weaveResult" class="reading-card"></article>
+      </section>
+
+      <section id="journal" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Saved Relics</p>
+          <h2>Your interpretation notebook</h2>
+          <p>Save readings and practice attempts locally on your device.</p>
+        </div>
+
+        <div class="button-row">
+          <button id="clearJournalBtn" class="danger-btn" type="button">Clear Journal</button>
+        </div>
+        <div id="journalList" class="journal-list"></div>
+      </section>
+
+      <section id="oracle" class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Optional AI Mentor</p>
+          <h2>Ask the Oracle</h2>
+          <p>This is optional. Add your OpenRouter key locally. The model field is intentionally blank so you can choose your own.</p>
+        </div>
+
+        <div class="oracle-box">
+          <label>OpenRouter API Key
+            <input id="apiKeyInput" type="password" placeholder="sk-or-v1..." autocomplete="off" />
+          </label>
+          <label>Model
+            <input id="modelInput" type="text" placeholder="Leave blank until you choose one" />
+          </label>
+          <label>Your Question
+            <textarea id="oracleQuestion" placeholder="Ask about a placement, aspect, pattern, or your own interpretation attempt..."></textarea>
+          </label>
+          <div class="button-row">
+            <button id="saveKeyBtn" class="ghost-btn" type="button">Save Key Locally</button>
+            <button id="askOracleBtn" class="primary-btn" type="button">Ask Oracle</button>
+          </div>
+          <div id="oracleAnswer" class="oracle-answer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
